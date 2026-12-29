@@ -1,0 +1,2 @@
+const {json}=require("../_lib");
+module.exports=async function(req,res){res.setHeader("Set-Cookie","cdm_admin=; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age=0");return json(res,200,{ok:true});};
