@@ -226,8 +226,8 @@ function welcome(shouldFocus=false){current=-1;document.getElementById('lessonEy
    </ul>
   </div>
   <div class="home-closing">From raw data to meaningful information and better decisions.<strong>Look beyond the numbers. Discover what they reveal.</strong></div>
- </div>`;document.getElementById('prevBtn').disabled=true;const startBtn=document.getElementById('nextBtn');startBtn.type='button';startBtn.disabled=false;startBtn.removeAttribute('aria-disabled');startBtn.style.pointerEvents='auto';startBtn.style.touchAction='manipulation';startBtn.textContent='Start learning →';startBtn.onclick=(event)=>{event.preventDefault();event.stopPropagation();openLesson(0);};document.getElementById('prevBtn').onclick=()=>{};renderNav();updateProgress();if(shouldFocus)focusIntroStart();}
-function openLesson(i){current=Math.max(0,Math.min(i,all.length-1));const x=all[current];document.getElementById('lessonEyebrow').textContent=`MODULE ${x.mi+1} · LESSON ${x.ii+1}`;document.getElementById('lessonTitle').textContent=x.title;document.getElementById('lessonSub').textContent=x.sub;document.getElementById('lessonContent').innerHTML=x.body;document.getElementById('prevBtn').disabled=current===0;document.getElementById('nextBtn').textContent=current===all.length-1?'Course overview':'Next lesson →';document.getElementById('nextBtn').onclick=()=>current===all.length-1?welcome(true):openLesson(current+1);document.getElementById('prevBtn').onclick=()=>openLesson(current-1);renderNav();updateProgress();focusLessonStart()}
+ </div>`;placeLessonActions(false);document.getElementById('prevBtn').disabled=true;const startBtn=document.getElementById('nextBtn');startBtn.type='button';startBtn.textContent='Start learning →';startBtn.disabled=false;startBtn.onclick=startCourse;document.getElementById('prevBtn').onclick=()=>{};renderNav();updateProgress();if(shouldFocus)focusIntroStart();}
+function startCourse(){const button=document.getElementById('nextBtn');button.disabled=true;button.textContent='Loading lessons…';try{if(!Array.isArray(all)||!all.length)throw new Error('The lesson content is not available. Please refresh and try again.');openLesson(0)}catch(error){button.disabled=false;button.textContent='Try again →';document.getElementById('lessonSub').textContent=error.message}}function openLesson(i){current=Math.max(0,Math.min(i,all.length-1));const x=all[current];document.getElementById('lessonEyebrow').textContent=`MODULE ${x.mi+1} · LESSON ${x.ii+1}`;document.getElementById('lessonTitle').textContent=x.title;document.getElementById('lessonSub').textContent=x.sub;document.getElementById('lessonContent').innerHTML=x.body;document.getElementById('prevBtn').disabled=current===0;document.getElementById('nextBtn').textContent=current===all.length-1?'Course overview':'Next lesson →';document.getElementById('nextBtn').onclick=()=>current===all.length-1?welcome(true):openLesson(current+1);document.getElementById('prevBtn').onclick=()=>openLesson(current-1);renderNav();updateProgress();focusLessonStart()}
 function focusIntroStart(){const target=document.getElementById('lessonEyebrow');if(!target)return;requestAnimationFrame(()=>{const header=document.querySelector('.topbar');const offset=header?header.offsetHeight:0;const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-offset-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})})}
 function focusLessonStart(){const target=document.getElementById('lessonEyebrow');if(!target)return;requestAnimationFrame(()=>{const header=document.querySelector('.topbar');const offset=header?header.offsetHeight:0;const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-offset-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})})}
 welcome(window.matchMedia('(max-width: 850px)').matches);
@@ -387,34 +387,7 @@ openLesson=function(i){
   if(bank)host.appendChild(quizCard('Lesson knowledge check','2 QUESTIONS · LESSON QUIZ',bank,`lesson-${item.mi}-${item.ii}`));
  }
 };
-// Rebind the initial lesson navigation after wrapping openLesson.
-document.getElementById('nextBtn').onclick=()=>openLesson(0);
+// Welcome navigation remains owned by startCourse(), as in RM.
 </script>
-<script>
-/* MS mobile start control: bind after all course and assessment scripts. */
-(function(){
- const bindMSStart=()=>{
-  const button=document.getElementById('nextBtn');
-  if(!button)return;
-  if(button.textContent.trim().startsWith('Start learning')){
-   button.type='button';
-   button.disabled=false;
-   button.removeAttribute('aria-disabled');
-   button.style.pointerEvents='auto';
-   button.style.touchAction='manipulation';
-   button.addEventListener('click',function(event){
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if(typeof openLesson==='function' && Array.isArray(all) && all.length){
-     openLesson(0);
-    }else{
-     console.error('MS lesson data is not ready', {lessonCount:Array.isArray(all)?all.length:null});
-    }
-   },{capture:true});
-  }
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindMSStart,{once:true});
- else bindMSStart();
-})();
-</script>
+
 <script src="/analytics.js" defer></script></body></html>
