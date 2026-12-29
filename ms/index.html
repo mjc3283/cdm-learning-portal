@@ -247,25 +247,28 @@ const moduleQuizBank = [[{"q":"Which statement best describes data?","o":["Only 
 function quizCard(title, kicker, questions, key){
  const box=document.createElement('section');
  box.className='quiz-block'+(kicker.includes('MODULE ASSESSMENT')||kicker.includes('DATA-BASED ASSESSMENT')?' module-assessment':'');
- box.innerHTML=`<div class="quiz-kicker">${kicker}</div><h3>${title}</h3><p class="quiz-intro">Select one answer for each question, then submit to see your score and explanations.</p>`;
+ box.innerHTML=`<div class="quiz-kicker">${kicker}</div><h3>${title}</h3><p class="quiz-intro">Select one answer for each question, then check your answers to see your score and feedback. Unanswered questions will also reveal the correct answer.</p>`;
  const stateKey=`msQuizState_v1:${key}`;
  let savedState={answers:[],submitted:false,score:null};
  try{const raw=safeStorageGet(stateKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.answers))savedState={...savedState,...parsed};}}catch(e){}
  const saveState=()=>safeStorageSet(stateKey,JSON.stringify(savedState));
  const feedbackFor=(q,selected,qi)=>{
   const fb=box.querySelector(`#${key}-fb-${qi}`);
-  const ok=Number(selected)===q.a;
+  const hasAnswer=selected!==undefined&&selected!==null&&selected!=='';
+  const ok=hasAnswer&&Number(selected)===q.a;
   const labels=box.querySelectorAll(`input[name="${key}-${qi}"]`);
   labels.forEach((input,oi)=>{
    const label=input.closest('.quiz-option');
    if(label)label.classList.remove('is-correct','is-incorrect');
    if(label&&oi===q.a)label.classList.add('is-correct');
-   if(label&&oi===Number(selected)&&!ok)label.classList.add('is-incorrect');
+   if(label&&hasAnswer&&oi===Number(selected)&&!ok)label.classList.add('is-incorrect');
   });
   fb.className='quiz-feedback '+(ok?'correct':'incorrect');
-  fb.textContent=ok
-   ? 'Correct.'
-   : 'Not quite. The correct answer is highlighted in green. '+q.e;
+  fb.textContent=!hasAnswer
+   ? 'Please select an answer. The correct answer is highlighted in green.'
+   : ok
+    ? 'Correct. '+q.e
+    : 'Not quite. The correct answer is highlighted in green. '+q.e;
  };
  questions.forEach((q,qi)=>{
   const group=document.createElement('fieldset');group.className='quiz-question';
@@ -275,51 +278,39 @@ function quizCard(title, kicker, questions, key){
   box.appendChild(group);
  });
  const actions=document.createElement('div');actions.className='quiz-actions';
- const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Submit answers';
+ const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Check answers';
  const score=document.createElement('span');score.className='quiz-score';score.setAttribute('aria-live','polite');
  const answeredCount=()=>questions.reduce((n,q,qi)=>n+(box.querySelector(`input[name="${key}-${qi}"]:checked`)?1:0),0);
- const markProgressIfAnswered=()=>{
-  if(answeredCount()===questions.length)markCurrentComplete();
- };
  box.querySelectorAll('input[type="radio"]').forEach(input=>{
   const match=input.name.match(/-(\d+)$/);const qi=match?Number(match[1]):-1;
   if(qi>=0&&savedState.answers[qi]!==undefined&&savedState.answers[qi]!==null&&Number(savedState.answers[qi])===Number(input.value))input.checked=true;
   input.addEventListener('change',()=>{
-   savedState.answers[qi]=Number(input.value);saveState();markProgressIfAnswered();
+   savedState.answers[qi]=Number(input.value);saveState();
    if(!safeStorageGet(stateKey))score.textContent='Answer selected. Browser storage is unavailable; this answer may not persist after closing the page.';
   });
  });
  if(savedState.submitted){
-  let restoredScore=0;
+  let restoredScore=0,restoredAnswered=0;
   questions.forEach((q,qi)=>{
    const selected=savedState.answers[qi];
-   if(selected!==undefined&&selected!==null){feedbackFor(q,selected,qi);if(Number(selected)===q.a)restoredScore++;}
+   if(selected!==undefined&&selected!==null){restoredAnswered++;if(Number(selected)===q.a)restoredScore++;}
+   feedbackFor(q,selected,qi);
   });
-  box.querySelectorAll('input').forEach(x=>x.disabled=true);
-  btn.disabled=true;
-  score.textContent=`Score: ${restoredScore} / ${questions.length} · Answers restored`;
-  markProgressIfAnswered();
- }else if(answeredCount()===questions.length){
-  score.textContent='All questions answered · Progress saved';
-  markProgressIfAnswered();
- }
+  score.textContent=`Score: ${restoredScore} / ${questions.length} · Answered: ${restoredAnswered} / ${questions.length} · Answers restored`;
+ } 
  btn.onclick=()=>{
-  const answered=answeredCount();
-  if(answered!==questions.length){
-   score.textContent=`Please answer all ${questions.length} questions before submitting. Answered: ${answered} / ${questions.length}`;
-   return;
-  }
   let total=0;
+  const answered=answeredCount();
   questions.forEach((q,qi)=>{
    const selected=box.querySelector(`input[name="${key}-${qi}"]:checked`);
-   const value=Number(selected.value);savedState.answers[qi]=value;
-   if(value===q.a)total++;
+   const value=selected?Number(selected.value):null;
+   savedState.answers[qi]=value;
+   if(value!==null&&value===q.a)total++;
    feedbackFor(q,value,qi);
   });
   savedState.submitted=true;savedState.score=total;saveState();
-  box.querySelectorAll('input').forEach(x=>x.disabled=true);
-  btn.disabled=true;score.textContent=`Score: ${total} / ${questions.length} · Answered: ${answered} / ${questions.length}`;
-  markCurrentComplete();
+  score.textContent=`Score: ${total} / ${questions.length} · Answered: ${answered} / ${questions.length}`;
+  if(key.startsWith('lesson-')&&answered>0)markCurrentComplete();
  };
  actions.append(btn,score);box.appendChild(actions);return box;
 }
