@@ -390,4 +390,31 @@ openLesson=function(i){
 // Rebind the initial lesson navigation after wrapping openLesson.
 document.getElementById('nextBtn').onclick=()=>openLesson(0);
 </script>
+<script>
+/* MS mobile start control: bind after all course and assessment scripts. */
+(function(){
+ const bindMSStart=()=>{
+  const button=document.getElementById('nextBtn');
+  if(!button)return;
+  if(button.textContent.trim().startsWith('Start learning')){
+   button.type='button';
+   button.disabled=false;
+   button.removeAttribute('aria-disabled');
+   button.style.pointerEvents='auto';
+   button.style.touchAction='manipulation';
+   button.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(typeof openLesson==='function' && Array.isArray(all) && all.length){
+     openLesson(0);
+    }else{
+     console.error('MS lesson data is not ready', {lessonCount:Array.isArray(all)?all.length:null});
+    }
+   },{capture:true});
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindMSStart,{once:true});
+ else bindMSStart();
+})();
+</script>
 <script src="/analytics.js" defer></script></body></html>
