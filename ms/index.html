@@ -248,7 +248,7 @@ function quizCard(title, kicker, questions, key){
  const box=document.createElement('section');
  box.className='quiz-block'+(kicker.includes('MODULE ASSESSMENT')||kicker.includes('DATA-BASED ASSESSMENT')?' module-assessment':'');
  box.innerHTML=`<div class="quiz-kicker">${kicker}</div><h3>${title}</h3><p class="quiz-intro">Select one answer for each question, then check your answers to see your score and feedback. Unanswered questions will also reveal the correct answer.</p>`;
- const stateKey=`msQuizState_v1:${key}`;
+ const stateKey=`msQuizState_v2:${key}`;
  let savedState={answers:[],submitted:false,score:null};
  try{const raw=safeStorageGet(stateKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.answers))savedState={...savedState,...parsed};}}catch(e){}
  const saveState=()=>safeStorageSet(stateKey,JSON.stringify(savedState));
@@ -289,15 +289,7 @@ function quizCard(title, kicker, questions, key){
    if(!safeStorageGet(stateKey))score.textContent='Answer selected. Browser storage is unavailable; this answer may not persist after closing the page.';
   });
  });
- if(savedState.submitted){
-  let restoredScore=0,restoredAnswered=0;
-  questions.forEach((q,qi)=>{
-   const selected=savedState.answers[qi];
-   if(selected!==undefined&&selected!==null){restoredAnswered++;if(Number(selected)===q.a)restoredScore++;}
-   feedbackFor(q,selected,qi);
-  });
-  score.textContent=`Score: ${restoredScore} / ${questions.length} · Answered: ${restoredAnswered} / ${questions.length} · Answers restored`;
- } 
+ // Feedback is deliberately not restored on page load. Learners must click Check answers to reveal correct options.
  btn.onclick=()=>{
   let total=0;
   const answered=answeredCount();
