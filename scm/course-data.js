@@ -70,7 +70,7 @@ const lessonContent = [
 const convertedModules=modules.map((m,mi)=>({name:m.title,items:m.lessons.map((title,ii)=>{
  const item=lessonContent[mi]&&lessonContent[mi][ii];
  if(!item) return {title,sub:m.desc,body:'<div class="callout"><strong>LESSON CONTENT IN DEVELOPMENT</strong><p>This lesson is part of the approved SCM course sequence. Its learning content and knowledge check will be added after review against the SCM Primer.</p></div>',mcq:[]};
- const body='<div class="callout"><strong>THE HOOK</strong><p>'+item.hook+'</p></div>'+item.sections.map((x,k)=>'<h3>'+(k+1)+'. '+x[0]+'</h3><p>'+x[1]+'</p>').join('')+'<h3>Application to the Services</h3><p>'+item.application+'</p><h3>Key takeaways</h3><ol>'+item.takeaways.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="callout"><strong>THINK IT OVER</strong><p>'+item.question+'</p></div>';
+ const body='<div class="callout"><p>'+item.hook+'</p></div>'+item.sections.map((x,k)=>'<h3>'+(k+1)+'. '+x[0]+'</h3><p>'+x[1]+'</p>').join('')+'<h3>Application to the Services</h3><p>'+item.application+'</p><h3>Key takeaways</h3><ol>'+item.takeaways.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="callout"><strong>THINK IT OVER</strong><p>'+item.question+'</p></div>';
  return {title,sub:m.desc,body,mcq:[{q:item.quiz.q,o:item.quiz.a,a:item.quiz.correct,e:item.quiz.why}]};
 })}));
 const all=convertedModules.flatMap((m,mi)=>m.items.map((item,ii)=>({...item,mi,ii})));
