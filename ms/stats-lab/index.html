@@ -479,7 +479,7 @@ function show(){let id=location.hash.slice(1);if(!D[id])id=null;cur=id;
 document.querySelectorAll('input[type=range]').forEach(out);
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;out(t);HND[t.id.split('-')[0]]?.(t.id)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act]?.()});
-addEventListener('hashchange',show);
+addEventListener('hashchange',()=>{if(cur&&!location.hash){location.replace('../');return}show()});
 const redraw=()=>{readC();if(cur)D[cur]()};
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
