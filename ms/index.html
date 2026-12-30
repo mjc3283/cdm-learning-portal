@@ -658,7 +658,7 @@ function initGaltonBoard(){
   if(stopped)return;
   scene.balls.replaceChildren();
   queue=queue.filter(b=>{let t=Math.min(1,(now-b.start)/b.duration),idx=Math.min(rows,Math.floor(t*(rows+1))),local=t*(rows+1)-idx,prev=idx===0?{x:scene.center,y:scene.pegTop-26}:b.path[idx-1],next=b.path[idx],x=prev.x+(next.x-prev.x)*local,y=prev.y+(next.y-prev.y)*local;scene.balls.appendChild(el('circle',{cx:x,cy:y,r:6,class:'galton-ball'}));if(t>=1){counts[b.final]++;landed++;return false}return true});
-  if(landed%10===0)updateChart();
+  if(landed%10===0)updateChart();else landedEl.textContent=landed+' / '+total;
   if(landed>=total&&queue.length===0){updateChart();stopped=true;note.textContent='Simulation complete. Replay to run the same seed again, or change a parameter and replay.';return}
   raf=requestAnimationFrame(frame);
  }
