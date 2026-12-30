@@ -452,5 +452,8 @@ openLesson=function(i){
 };
 // Rebind the initial lesson navigation after wrapping openLesson.
 document.getElementById('nextBtn').onclick=()=>openLesson(0);
+// Match RM's fresh-attempt behaviour when mobile browsers restore this page from back-forward cache.
+// Course completion remains in localStorage; only transient lesson/quiz UI is rebuilt.
+window.addEventListener('pageshow',event=>{if(event.persisted)window.location.reload()});
 </script>
 <script src="/analytics.js" defer></script></body></html>
