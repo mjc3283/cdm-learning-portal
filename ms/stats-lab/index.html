@@ -161,9 +161,15 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
   <button type="button" data-clt-check="2" style="padding:9px 14px;border:0;border-radius:8px;background:var(--red);color:white;font:600 14px Barlow,sans-serif">Check answer</button>
   <p class="feedback" aria-live="polite" style="min-height:24px;margin:8px 0 0;font-weight:600"></p>
  </div>
+ <div id="clt-lesson-navigation" style="display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #e4e9f0">
+  <button type="button" id="clt-prev-lesson" style="padding:11px 16px;border:1px solid #1765e8;border-radius:9px;background:#fff;color:#1765e8;font-weight:650;font-size:15px;cursor:pointer">← Previous lesson</button>
+  <button type="button" id="clt-next-lesson" style="padding:11px 16px;border:0;border-radius:9px;background:#1765e8;color:#fff;font-weight:650;font-size:15px;cursor:pointer">Next lesson →</button>
+ </div>
  <script>
  (() => {
   const card=document.getElementById('clt-blank-card');
+  card.querySelector('#clt-prev-lesson').addEventListener('click',()=>{window.location.href='/ms/?lesson=19'});
+  card.querySelector('#clt-next-lesson').addEventListener('click',()=>{window.location.href='#galton'});
   card.addEventListener('click',event=>{
    const button=event.target.closest('[data-clt-check]');
    if(!button||!card.contains(button))return;
