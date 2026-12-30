@@ -146,6 +146,31 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
    <button type="button" data-clt-check="2">Check answer</button><div class="feedback" aria-live="polite"></div>
   </div>
  </section>
+
+ <script>
+ (() => {
+  const lesson = document.currentScript.parentElement;
+  lesson.addEventListener('click', event => {
+   const button = event.target.closest('[data-clt-check]');
+   if (!button || !lesson.contains(button)) return;
+   const number = button.dataset.cltCheck;
+   const question = button.closest('[data-clt-question]');
+   const selected = question.querySelector('input:checked');
+   const feedback = question.querySelector('.feedback');
+   if (!selected) { feedback.textContent = 'Please select an answer first.'; return; }
+   const correct = number === '1' ? 'b' : 'c';
+   const isCorrect = selected.value === correct;
+   feedback.textContent = isCorrect
+    ? (number === '1'
+      ? 'Correct. The sampling distribution of the mean becomes approximately normal for sufficiently large samples.'
+      : 'Correct. The standard error is σ/√n; quadrupling n halves the standard error.')
+    : (number === '1'
+      ? 'Not quite. The CLT describes the distribution of sample means, which becomes approximately normal as sample size increases.'
+      : 'Not quite. Increasing n from 4 to 16 doubles √n, so σ/√n is halved.');
+   feedback.style.color = isCorrect ? '#168454' : 'var(--dark)';
+  });
+ })();
+ </script>
 </section>
 
 <section id="t-galton" class="pg" hidden>
@@ -517,15 +542,6 @@ function show(){let id=location.hash.slice(1);if(!D[id])id=null;cur=id;
 document.querySelectorAll('input[type=range]').forEach(out);
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;out(t);HND[t.id.split('-')[0]]?.(t.id)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act]?.()});
-
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-clt-check]');if(!b)return;
- const n=b.dataset.cltCheck,box=b.closest('[data-clt-question]'),chosen=box.querySelector('input:checked'),fb=box.querySelector('.feedback');
- if(!chosen){fb.textContent='Please select an answer first.';return}
- const correct=n==='1'?'b':'c';
- fb.textContent=chosen.value===correct?(n==='1'?'Correct. The sampling distribution of the mean becomes approximately normal for sufficiently large samples.':'Correct. The standard error is σ/√n; quadrupling n halves the standard error.'):(n==='1'?'Not quite. The CLT describes the distribution of sample means, which becomes approximately normal as sample size increases.':'Not quite. Increasing n from 4 to 16 doubles √n, so σ/√n is halved.');
- fb.style.color=chosen.value===correct?'#168454':'var(--dark)';
-});
 
 addEventListener('hashchange',()=>{if(cur&&!location.hash){location.replace('../');return}show()});
 const redraw=()=>{readC();if(cur)D[cur]()};
