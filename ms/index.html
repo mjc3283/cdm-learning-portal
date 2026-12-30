@@ -515,8 +515,10 @@ function quizCard(title, kicker, questions, key){
 const selfAssessmentMCQs = [{"q":"Which Excel function calculates the standard deviation of the selected marks?","o":["=VAR(A2:A16)","=STDEV(A2:A16)","=SKEW(A2:A16)","=MIN(A2:A16)"],"a":1,"e":"The STDEV function calculates the standard deviation of the selected marks."},{"q":"Which Excel function calculates skewness for the HDMC marks?","o":["=KURT(A2:A16)","=SKEW(A2:A16)","=STDEV(A2:A16)","=VAR(A2:A16)"],"a":1,"e":"The SKEW function calculates skewness for the selected data range."},{"q":"Which Excel function calculates kurtosis for the HDMC marks?","o":["=SKEW(A2:A16)","=KURT(A2:A16)","=VAR(A2:A16)","=COUNT(A2:A16)"],"a":1,"e":"The KURT function calculates kurtosis for the selected data range."},{"q":"What does the Descriptive Statistics tool in the Analysis ToolPak generate?","o":["A report of univariate statistics for the selected input range","Only a pie chart","A list of class limits","A sample survey"],"a":0,"e":"The Descriptive Statistics tool generates a report of univariate statistics for the selected input range."},{"q":"How many daily OPD sick-report observations are recorded in the April 2024 table?","o":["28","29","30","31"],"a":2,"e":"There are 30 recorded daily values in the table."},{"q":"What is the highest daily OPD sick-report figure in the table?","o":["321","346","291","264"],"a":1,"e":"The maximum daily value is 346."},{"q":"What is the range of the daily OPD sick-report figures?","o":["320","330","346","362"],"a":1,"e":"Range = Maximum − Minimum = 346 − 16 = 330."},{"q":"Which graph is suitable for comparing the total OPD figures across the weekday categories?","o":["Histogram","Bar graph","Ogive","Frequency polygon"],"a":1,"e":"A bar graph compares quantities across categories; the weekdays are the categories in this comparison."}];
 
 (function(){
+let random=Math.random;
+const seeded=(s)=>{let x=(s>>>0)||1;return()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
 const fmt=(x,d=2)=>Number(x).toFixed(d);
-const randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const randn=()=>{let u=0,v=0;while(!u)u=random();while(!v)v=random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const NS='http://www.w3.org/2000/svg';
 const node=(tag,attrs)=>{let n=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));return n};
 const axis='<path d="M52 18 V238 H690" fill="none" stroke="#b9cdd0" stroke-width="1.5"/>';
@@ -528,7 +530,7 @@ function render(root,autoplay){
  const set=(k,v)=>{let e=root.querySelector('[data-value="'+k+'"]');if(e)e.textContent=v};
  let cards=[],graphic='',note='',csvRows=[];
  if(t==='clt'){
-  let n=p.n,R=p.runs,means=[];for(let i=0;i<R;i++){let sum=0;for(let j=0;j<n;j++)sum+=Math.pow(Math.random(),3)*3;means.push(sum/n)}
+  let n=p.n,R=p.runs,means=[];for(let i=0;i<R;i++){let sum=0;for(let j=0;j<n;j++)sum+=Math.pow(random(),3)*3;means.push(sum/n)}
   let mean=means.reduce((a,b)=>a+b,0)/R,sd=Math.sqrt(means.reduce((a,b)=>a+(b-mean)**2,0)/R),bins=Array(24).fill(0);
   means.forEach(v=>bins[Math.max(0,Math.min(23,Math.floor(v/3*24)))]++);
   cards=[['Sample size',n],['Sample means',R.toLocaleString()],['Mean of means',fmt(mean)],['SD of means',fmt(sd)]];
@@ -555,7 +557,7 @@ function render(root,autoplay){
   note='Two-tailed illustration assuming known population standard deviation σ = 12. Compare the p-value with α. A non-significant result does not prove the null hypothesis.';
   csvRows=[['Measure','Value'],['Z statistic',z],['Two-tailed p-value',pv],['Alpha',p.alpha]];set('mean',p.mean);set('mu',p.mu);set('n',p.n);set('alpha',fmt(p.alpha,2));
  }else if(t==='tails'){
-  let R=p.runs,bins=Array(30).fill(0),ext=0,vals=[];for(let i=0;i<R;i++){let v=randn();if(p.model&&Math.random()<p.shock/100)v*=4;vals.push(v);if(Math.abs(v)>2)ext++;bins[Math.max(0,Math.min(29,Math.floor((v+5)/10*30)))]++}
+  let R=p.runs,bins=Array(30).fill(0),ext=0,vals=[];for(let i=0;i<R;i++){let v=randn();if(p.model&&random()<p.shock/100)v*=4;vals.push(v);if(Math.abs(v)>2)ext++;bins[Math.max(0,Math.min(29,Math.floor((v+5)/10*30)))]++}
   cards=[['Model',p.model?'Heavy-tailed':'Normal'],['Observations',R.toLocaleString()],['Beyond ±2 SD',fmt(ext/R*100,1)+'%'],['Shock frequency',p.shock+'%']];
   graphic=svg(bars(bins),'Distribution of simulated returns');
   note='The heavy-tailed model adds occasional large shocks to a normal process. Compare the frequency of extreme observations with the normal model; this is an illustrative mixture, not market data.';
@@ -576,11 +578,12 @@ function render(root,autoplay){
 }
 function initRoot(root){
  let timer=null;
- const run=()=>{if(timer)clearTimeout(timer);root.querySelector('[data-status]').textContent='Simulation running…';root.querySelector('[data-progress]').style.animation='none';render(root,true);};
- render(root,true);
+ const seed=()=>{random=seeded(Number(root.querySelector('[data-lab-seed]').value)||2026)};
+ const run=()=>{seed();if(timer)clearTimeout(timer);root.querySelector('[data-status]').textContent='Simulation running…';root.querySelector('[data-progress]').style.animation='none';render(root,true);};
+ seed();render(root,true);
  root.querySelectorAll('[data-param]').forEach(el=>el.addEventListener('input',()=>run()));
  root.querySelector('[data-lab-replay]').addEventListener('click',run);
- root.querySelector('[data-lab-reset]').addEventListener('click',()=>{root.querySelectorAll('[data-param]').forEach(el=>el.value=el.defaultValue);root.querySelector('[data-lab-seed]').value=2026;render(root,true)});
+ root.querySelector('[data-lab-reset]').addEventListener('click',()=>{root.querySelectorAll('[data-param]').forEach(el=>el.value=el.defaultValue);root.querySelector('[data-lab-seed]').value=2026;seed();render(root,true)});
  root.querySelector('[data-lab-csv]').addEventListener('click',()=>{let rows=root._labCsv||[],csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='statistics-lab-'+root.dataset.lab+'.csv';a.click();URL.revokeObjectURL(url)});
 }
 window.initStatisticsLab=()=>document.querySelectorAll('#lessonContent .lab-ref-app').forEach(root=>{if(!root.dataset.initialized){root.dataset.initialized='1';initRoot(root)}});
