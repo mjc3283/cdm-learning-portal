@@ -473,7 +473,7 @@ function quizCard(title, kicker, questions, key){
  actions.append(btn,score);box.appendChild(actions);return box;
 }
 const selfAssessmentMCQs = [{"q":"Which Excel function calculates the standard deviation of the selected marks?","o":["=VAR(A2:A16)","=STDEV(A2:A16)","=SKEW(A2:A16)","=MIN(A2:A16)"],"a":1,"e":"The STDEV function calculates the standard deviation of the selected marks."},{"q":"Which Excel function calculates skewness for the HDMC marks?","o":["=KURT(A2:A16)","=SKEW(A2:A16)","=STDEV(A2:A16)","=VAR(A2:A16)"],"a":1,"e":"The SKEW function calculates skewness for the selected data range."},{"q":"Which Excel function calculates kurtosis for the HDMC marks?","o":["=SKEW(A2:A16)","=KURT(A2:A16)","=VAR(A2:A16)","=COUNT(A2:A16)"],"a":1,"e":"The KURT function calculates kurtosis for the selected data range."},{"q":"What does the Descriptive Statistics tool in the Analysis ToolPak generate?","o":["A report of univariate statistics for the selected input range","Only a pie chart","A list of class limits","A sample survey"],"a":0,"e":"The Descriptive Statistics tool generates a report of univariate statistics for the selected input range."},{"q":"How many daily OPD sick-report observations are recorded in the April 2024 table?","o":["28","29","30","31"],"a":2,"e":"There are 30 recorded daily values in the table."},{"q":"What is the highest daily OPD sick-report figure in the table?","o":["321","346","291","264"],"a":1,"e":"The maximum daily value is 346."},{"q":"What is the range of the daily OPD sick-report figures?","o":["320","330","346","362"],"a":1,"e":"Range = Maximum − Minimum = 346 − 16 = 330."},{"q":"Which graph is suitable for comparing the total OPD figures across the weekday categories?","o":["Histogram","Bar graph","Ogive","Frequency polygon"],"a":1,"e":"A bar graph compares quantities across categories; the weekdays are the categories in this comparison."}];
-<script id="statistics-lab-runtime">
+
 (function(){
 const fmt=(x,d=2)=>Number(x).toFixed(d),randn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const svg=(s)=>'<svg viewBox="0 0 720 280" role="img" aria-label="Statistical experiment graph">'+s+'</svg>';
@@ -494,7 +494,7 @@ root.querySelector('[data-stats]').innerHTML=c.map(x=>'<div class="lab-stat"><sp
 }
 window.initStatisticsLab=()=>document.querySelectorAll('#lessonContent .stats-lab').forEach(root=>{draw(root);root.querySelectorAll('[data-param]').forEach(el=>el.addEventListener('input',()=>draw(root)))});
 })();
-</script>
+
 const baseOpenLesson=openLesson;
 openLesson=function(i){
  baseOpenLesson(i);
