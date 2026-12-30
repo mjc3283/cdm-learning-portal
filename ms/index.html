@@ -112,6 +112,26 @@ button:focus-visible,input:focus-visible{outline:3px solid #1765e8;outline-offse
 .portal-home:hover{background:#f1f4f8;color:#334155}
 .portal-home:focus-visible{outline:2px solid #94a3b8;outline-offset:2px}
 @media(max-width:520px){.topbar{padding:0 12px;gap:8px}.brand{min-width:0}.brand strong{font-size:15px}.brand small{font-size:11px}.profile{display:none}}
+
+/* Mobile containment: keep the lesson column within the viewport while allowing tables to scroll internally */
+@media (max-width: 850px) {
+ html, body { width:100%; max-width:100%; overflow-x:hidden; }
+ .layout, .main, .content-grid, .content-grid > *, .panel, #lessonContent {
+  width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+ }
+ .content-grid { display:grid; grid-template-columns:minmax(0,1fr); }
+ #lessonContent > *, #lessonContent .callout, #lessonContent .figure {
+  min-width:0; max-width:100%; box-sizing:border-box;
+ }
+ #lessonContent .callout { width:100%; overflow-wrap:anywhere; word-break:normal; }
+ #lessonContent img, #lessonContent svg, #lessonContent video, #lessonContent iframe {
+  display:block; max-width:100%; height:auto;
+ }
+ #lessonContent .table-wrap, #lessonContent .opd-table-wrap {
+  display:block; width:100%; min-width:0; max-width:100%; overflow-x:auto;
+ }
+ #lessonContent .lesson-table { max-width:none; }
+}
 </style><style>
 .home-intro{display:grid;gap:20px}.home-visual{border:1px solid #dce6ef;border-radius:13px;background:linear-gradient(135deg,#f5f8fb,#fff);padding:12px 20px}.home-visual svg{display:block;width:100%;height:auto;max-height:190px}.home-lead{font-size:16px!important;line-height:1.75!important;color:#354052!important;margin:0}.home-outcomes{border-top:1px solid var(--line);padding-top:5px}.home-outcomes h2{font-size:19px!important;margin:10px 0 12px!important}.home-outcomes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;padding-left:21px;margin:0}.home-outcomes li{font-size:14px!important;line-height:1.6!important}.home-closing{padding:15px 17px;border-left:3px solid #315f89;background:#f3f7fb;border-radius:0 9px 9px 0;color:#344d65;font-size:14px;line-height:1.6}.home-closing strong{display:block;margin-top:5px;color:#315f89}.statistics-visual{color:#315f89}
 @media(max-width:600px){.home-visual{padding:8px}.home-outcomes ul{grid-template-columns:1fr;gap:5px}.home-lead{font-size:15px!important}}
