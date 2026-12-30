@@ -561,10 +561,12 @@ function initGaltonBoard(){
  active={stop};start();
 }
 window.initGaltonBoard=initGaltonBoard;
-})();\nconst baseOpenLesson=openLesson;
+})();
+const baseOpenLesson=openLesson;
 openLesson=function(i){
  baseOpenLesson(i);
- if(window.initStatisticsLab)window.initStatisticsLab();\n if(window.initGaltonBoard)window.initGaltonBoard();
+ if(window.initStatisticsLab)window.initStatisticsLab();
+ if(window.initGaltonBoard)window.initGaltonBoard();
  const item=all[current];
  const host=document.getElementById('lessonContent');
  if(item.assessment){
