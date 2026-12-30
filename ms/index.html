@@ -632,7 +632,7 @@ function initGaltonBoard(){
   const chartTop=pegTop+rows*pegGap+70,chartBottom=chartTop+215,left=120,step=480/rows;
   for(let k=0;k<=rows;k++){const x=left+k*step;svg.appendChild(el('line',{x1:x,y1:chartTop,x2:x,y2:chartBottom,class:'galton-gridline'}));}
   const bars=el('g',{ 'data-bars':'1'}),curve=el('g',{'data-curve':'1'}),balls=el('g',{'data-balls':'1'});
-  svg.appendChild(bars);svg.appendChild(curve);svg.appendChild(balls);
+  svg.appendChild(bars);svg.appendChild(curve);svg.appendChild(balls);svg.appendChild(balls);
   for(let k=0;k<=rows;k++){const t=el('text',{x:left+k*step,y:chartBottom+34,'text-anchor':'middle',class:'galton-axis-text'});t.textContent=k;svg.appendChild(t)}
   const baseline=el('line',{x1:left-12,y1:chartBottom,x2:left+rows*step+12,y2:chartBottom,stroke:'#9aafb6','stroke-width':2});svg.appendChild(baseline);
   return {svg,bars,curve,balls,chartTop,chartBottom,left,step,center,pegTop,pegGap,pegDx};
