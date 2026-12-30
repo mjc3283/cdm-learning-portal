@@ -779,6 +779,31 @@ function initModule3Visual(item,host){
  else{root.querySelector('[data-m3-slider]').addEventListener('input',central);central();}
 }
 
+
+<style id="module456-motion-style">
+.m456-motion{margin:22px 0;padding:20px;border:1px solid #c8d9e2;border-radius:18px;background:linear-gradient(145deg,#f7fbfd,#edf4f7);color:#19384d;overflow:hidden}
+.m456-motion h3{margin:0 0 7px;font-size:1.2rem;color:#19384d}
+.m456-motion .m456-kicker{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#32777d}
+.m456-motion .m456-sub{margin:0 0 16px;color:#405c6d;line-height:1.55}
+.m456-motion svg{display:block;width:100%;height:auto;max-height:290px}
+.m456-motion .m456-caption{margin:12px 0 0;padding:12px 14px;border-left:4px solid #287d80;background:#e4f0f1;border-radius:0 10px 10px 0;line-height:1.55;color:#25475b}
+.m456-motion .m456-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:.9rem;font-weight:700;color:#36576b}
+.m456-motion .m456-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.m456-motion .m456-stage{transform-box:fill-box;transform-origin:center}
+.m456-motion .m456-spread-a{animation:m456Narrow 8s ease-in-out infinite}
+.m456-motion .m456-spread-b{animation:m456Wide 8s ease-in-out infinite}
+.m456-motion .m456-cycle-a{animation:m456FadeA 9s ease-in-out infinite}
+.m456-motion .m456-cycle-b{animation:m456FadeB 9s ease-in-out infinite}
+.m456-motion .m456-reveal{opacity:0;animation:m456Reveal .8s ease-out forwards}
+.m456-motion .m456-reveal:nth-child(2){animation-delay:.5s}.m456-motion .m456-reveal:nth-child(3){animation-delay:1s}.m456-motion .m456-reveal:nth-child(4){animation-delay:1.5s}.m456-motion .m456-reveal:nth-child(5){animation-delay:2s}.m456-motion .m456-reveal:nth-child(6){animation-delay:2.5s}
+@keyframes m456Narrow{0%,12%,88%,100%{transform:translateX(0)}40%,65%{transform:translateX(-0px)}}
+@keyframes m456Wide{0%,12%,88%,100%{transform:translateX(0)}40%,65%{transform:translateX(0)}}
+@keyframes m456FadeA{0%,28%,100%{opacity:1}42%,82%{opacity:0}}
+@keyframes m456FadeB{0%,28%,100%{opacity:0}42%,82%{opacity:1}}
+@keyframes m456Reveal{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.m456-motion *{animation:none!important;opacity:1!important}}
+@media(max-width:600px){.m456-motion{padding:15px}.m456-motion h3{font-size:1.08rem}.m456-motion .m456-caption{font-size:.96rem}}
+</style>
 const baseOpenLesson=openLesson;
 openLesson=function(i){
  baseOpenLesson(i);
@@ -788,6 +813,7 @@ openLesson=function(i){
  const host=document.getElementById('lessonContent');
  if(item.mi===1&&(item.ii===0||item.ii===3))initModule2Visual(item,host);
  if(item.mi===2&&(item.ii===0||item.ii===1))initModule3Visual(item,host);
+ if(item.mi>=3&&item.mi<=5&&item.ii<2)initModule456Visual(item,host);
  if(item.assessment){
   const sourceNote=host.querySelector('.source-note');
   if(sourceNote) sourceNote.remove();
