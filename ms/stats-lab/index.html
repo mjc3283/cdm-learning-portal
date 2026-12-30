@@ -93,6 +93,7 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
  .pg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar bar" "viz how" "viz ctl";gap:12px 22px;align-content:start}
  .bar{grid-area:bar}.how{grid-area:how}.viz{grid-area:viz}.ctl{grid-area:ctl;align-self:start}
 }
+.learn{grid-column:1/-1;margin:8px 0 24px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.learn h3{margin:0 0 8px;color:var(--dark);font:700 23px/1.15 "Barlow Condensed",sans-serif}.learn h4{margin:18px 0 6px;color:var(--dark);font-size:17px}.learn p{margin:6px 0 10px}.learn .hook{padding:14px 16px;border-left:4px solid var(--red);background:var(--bg);border-radius:8px}.learn .question{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.learn label{display:block;margin:8px 0;cursor:pointer}.learn input{accent-color:var(--red);margin-right:8px}.learn button{margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:var(--red);color:white;font:600 14px Barlow,sans-serif;cursor:pointer}.learn .feedback{margin-top:8px;font-weight:600;min-height:24px;color:var(--dark)}
 </style>
 
 <section id="t-clt" class="pg" hidden>
@@ -108,6 +109,29 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
   <label class="s"><span>Sample size n <b id="clt-n-o"></b></span><input type="range" id="clt-n" min="1" max="50" value="5"></label>
   <label class="s"><span>Number of samples <b id="clt-k-o"></b></span><input type="range" id="clt-k" min="100" max="1000" step="50" value="500"></label>
  </div>
+ <section class="learn" aria-labelledby="clt-learn-title">
+  <h3 id="clt-learn-title">Put it into practice: Why sample means matter</h3>
+  <div class="hook"><b>Hook</b><p>A training centre wants to estimate the average time taken by recruits to complete an endurance test. Individual times vary widely. Must the centre test every recruit to obtain a reliable estimate?</p></div>
+  <h4>Explore the idea</h4>
+  <p>The Central Limit Theorem (CLT) explains why averages from repeated random samples become approximately normally distributed as sample size increases—even when the original population is skewed, flat or has two peaks.</p>
+  <p>Imagine repeatedly selecting groups of recruits of the same size and calculating each group's average completion time. The collection of those averages forms the <b>sampling distribution of the mean</b>.</p>
+  <p>Its centre is the population mean (μ). Its spread is the <b>standard error</b>, given by σ/√n. As sample size (n) increases, the standard error decreases: larger samples produce sample means that tend to cluster more closely around μ.</p>
+  <p><b>Try the simulation above:</b> select a skewed or two-humped population. Compare n = 1, n = 5 and n = 30. Observe how the distribution of sample means changes. The CLT concerns the distribution of sample means—not a claim that the original population itself becomes normal.</p>
+  <h4>Closing: What does this mean for a manager?</h4>
+  <p>A manager can use a properly selected sample to estimate a population average without measuring every individual. Larger samples generally provide more precise estimates, but the sample must still be selected appropriately; the CLT does not correct biased sampling.</p>
+  <div class="question" data-clt-question="1"><b>MCQ 1.</b><p>Repeated random samples of the same size are drawn from a strongly skewed population. What does the Central Limit Theorem tell us about the distribution of their sample means as the sample size becomes sufficiently large?</p>
+   <label><input type="radio" name="clt-q1" value="a"> It remains strongly skewed, just like the population.</label>
+   <label><input type="radio" name="clt-q1" value="b"> It becomes approximately normal.</label>
+   <label><input type="radio" name="clt-q1" value="c"> Every sample mean becomes exactly equal to the population mean.</label>
+   <button type="button" data-clt-check="1">Check answer</button><div class="feedback" aria-live="polite"></div>
+  </div>
+  <div class="question" data-clt-question="2"><b>MCQ 2.</b><p>If the population standard deviation stays the same, what happens to the standard error of the sample mean when the sample size increases from  n = 4 to n = 16?</p>
+   <label><input type="radio" name="clt-q2" value="a"> It doubles.</label>
+   <label><input type="radio" name="clt-q2" value="b"> It remains unchanged.</label>
+   <label><input type="radio" name="clt-q2" value="c"> It becomes half as large.</label>
+   <button type="button" data-clt-check="2">Check answer</button><div class="feedback" aria-live="polite"></div>
+  </div>
+ </section>
 </section>
 
 <section id="t-galton" class="pg" hidden>
@@ -479,6 +503,7 @@ function show(){let id=location.hash.slice(1);if(!D[id])id=null;cur=id;
 document.querySelectorAll('input[type=range]').forEach(out);
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;out(t);HND[t.id.split('-')[0]]?.(t.id)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act]?.()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clt-check]');if(!b)return;const n=b.dataset.cltCheck,box=b.closest('[data-clt-question]'),chosen=box.querySelector('input:checked'),fb=box.querySelector('.feedback');if(!chosen){fb.textContent='Please select an answer first.';return}const correct=n==='1'?'b':'c';fb.textContent=chosen.value===correct?(n==='1'?'Correct. The sampling distribution of the mean becomes approximately normal for sufficiently large samples.':'Correct. The standard error is σ/√n; quadrupling n halves the standard error.'):(n==='1'?'Not quite. The CLT describes the distribution of sample means, which becomes approximately normal as sample size increases.':'Not quite. Increasing n from 4 to 16 doubles √n, so σ/√n is halved.');fb.style.color=chosen.value===correct?'#168454':'var(--dark)'});
 addEventListener('hashchange',()=>{if(cur&&!location.hash){location.replace('../');return}show()});
 const redraw=()=>{readC();if(cur)D[cur]()};
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
