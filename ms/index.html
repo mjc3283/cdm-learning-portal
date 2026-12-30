@@ -376,10 +376,10 @@ function quizCard(title, kicker, questions, key){
  const box=document.createElement('section');
  box.className='quiz-block'+(kicker.includes('MODULE ASSESSMENT')||kicker.includes('DATA-BASED ASSESSMENT')?' module-assessment':'');
  box.innerHTML=`<div class="quiz-kicker">${kicker}</div><h3>${title}</h3><p class="quiz-intro">Select one answer for each question, then check your answers to see your score and feedback. Unanswered questions will also reveal the correct answer.</p>`;
+ // Match the Research Methodology portal: every newly opened quiz is a fresh attempt.
+ // Remove answer state written by the previous MS implementation; never restore or save selections.
  const stateKey=`msQuizState_v2:${key}`;
- let savedState={answers:[],submitted:false,score:null};
- try{const raw=safeStorageGet(stateKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.answers))savedState={...savedState,...parsed};}}catch(e){}
- const saveState=()=>safeStorageSet(stateKey,JSON.stringify(savedState));
+ try{window.localStorage.removeItem(stateKey)}catch(e){}
  const feedbackFor=(q,selected,qi)=>{
   const fb=box.querySelector(`#${key}-fb-${qi}`);
   const hasAnswer=selected!==undefined&&selected!==null&&selected!=='';
@@ -409,27 +409,19 @@ function quizCard(title, kicker, questions, key){
  const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Check answers';
  const score=document.createElement('span');score.className='quiz-score';score.setAttribute('aria-live','polite');
  const answeredCount=()=>questions.reduce((n,q,qi)=>n+(box.querySelector(`input[name="${key}-${qi}"]:checked`)?1:0),0);
- box.querySelectorAll('input[type="radio"]').forEach(input=>{
-  const match=input.name.match(/-(\d+)$/);const qi=match?Number(match[1]):-1;
-  if(qi>=0&&savedState.answers[qi]!==undefined&&savedState.answers[qi]!==null&&Number(savedState.answers[qi])===Number(input.value))input.checked=true;
-  input.addEventListener('change',()=>{
-   savedState.answers[qi]=Number(input.value);saveState();
-   if(!safeStorageGet(stateKey))score.textContent='Answer selected. Browser storage is unavailable; this answer may not persist after closing the page.';
-  });
- });
- // Feedback is deliberately not restored on page load. Learners must click Check answers to reveal correct options.
  btn.onclick=()=>{
   let total=0;
   const answered=answeredCount();
   questions.forEach((q,qi)=>{
    const selected=box.querySelector(`input[name="${key}-${qi}"]:checked`);
    const value=selected?Number(selected.value):null;
-   savedState.answers[qi]=value;
    if(value!==null&&value===q.a)total++;
    feedbackFor(q,value,qi);
   });
-  savedState.submitted=true;savedState.score=total;saveState();
-  score.textContent=`Score: ${total} / ${questions.length} · Answered: ${answered} / ${questions.length}`;
+  const pct=Math.round(total/questions.length*100);
+  score.textContent=`Score: ${total}/${questions.length} (${pct}%).`;
+  score.style.color=pct>=0?'var(--green)':'var(--amber)';
+  // As in RM, attempting at least one question and checking the answers completes a lesson.
   if(key.startsWith('lesson-')&&answered>0)markCurrentComplete();
  };
  actions.append(btn,score);box.appendChild(actions);return box;
