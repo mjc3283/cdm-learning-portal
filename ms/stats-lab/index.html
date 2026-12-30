@@ -112,7 +112,61 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
  </div>
 </section>
 
-<div id="clt-blank-card" aria-label="Blank content card" style="display:none;width:100%;min-height:150px;box-sizing:border-box;margin:18px 0 24px;padding:16px;border:1px solid #e1e7ed;border-radius:16px;background:#f4f6f9;"></div>
+<div id="clt-blank-card" aria-label="Central Limit Theorem applied learning" style="display:none;width:100%;box-sizing:border-box;margin:18px 0 24px;padding:clamp(16px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--soft);color:var(--ink);">
+ <h2 style="font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 16px;color:var(--dark)">Put it into practice: Why sample means matter</h2>
+ <div style="padding:16px;border-left:4px solid var(--red);border-radius:10px;background:var(--bg);">
+  <h3 style="font-size:20px;margin:0 0 8px">Hook</h3>
+  <p style="margin:0">A training centre wants to estimate the average time taken by recruits to complete an endurance test. Individual times vary widely. Must the centre test every recruit to obtain a reliable estimate?</p>
+ </div>
+ <h3 style="font-size:20px;margin:20px 0 8px;color:var(--dark)">Explore the idea</h3>
+ <p>The Central Limit Theorem (CLT) explains why averages from repeated random samples become approximately normally distributed as sample size increases—even when the original population is skewed, flat or has two peaks.</p>
+ <p>Imagine repeatedly selecting groups of recruits of the same size and calculating each group's average completion time. The collection of those averages forms the <b>sampling distribution of the mean</b>.</p>
+ <p>Its centre is the population mean (μ). Its spread is the <b>standard error</b>, given by σ/√n. As sample size (n) increases, the standard error decreases: larger samples produce sample means that tend to cluster more closely around μ.</p>
+ <p><b>Try the simulation above:</b> select a skewed or two-humped population. Compare n = 1, n = 5 and n = 30. Observe how the distribution of sample means changes. The CLT concerns the distribution of sample means—not a claim that the original population itself becomes normal.</p>
+ <div style="margin:18px 0;padding:16px;border-radius:10px;background:var(--bg)">
+  <h3 style="font-size:20px;margin:0 0 8px;color:var(--dark)">Closing: What does this mean for a manager?</h3>
+  <p style="margin:0">A manager can use a properly selected sample to estimate a population average without measuring every individual. Larger samples generally provide more precise estimates, but the sample must still be selected appropriately; the CLT does not correct biased sampling.</p>
+ </div>
+ <h3 style="font-size:20px;margin:20px 0 10px;color:var(--dark)">Check your understanding</h3>
+ <div data-clt-question="1" style="padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg)">
+  <b>MCQ 1.</b>
+  <p>Repeated random samples are drawn from a strongly skewed population. What does the Central Limit Theorem tell us about the distribution of their sample means as sample size becomes sufficiently large?</p>
+  <label style="display:block;margin:10px 0"><input type="radio" name="clt-q1" value="a"> It remains strongly skewed, just like the population.</label>
+  <label style="display:block;margin:10px 0"><input type="radio" name="clt-q1" value="b"> It becomes approximately normal.</label>
+  <label style="display:block;margin:10px 0"><input type="radio" name="clt-q1" value="c"> Every sample mean becomes exactly equal to the population mean.</label>
+  <button type="button" data-clt-check="1" style="padding:9px 14px;border:0;border-radius:8px;background:var(--red);color:white;font:600 14px Barlow,sans-serif">Check answer</button>
+  <p class="feedback" aria-live="polite" style="min-height:24px;margin:8px 0 0;font-weight:600"></p>
+ </div>
+ <div data-clt-question="2" style="padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg)">
+  <b>MCQ 2.</b>
+  <p>If the population standard deviation stays the same, what happens to the standard error of the sample mean when sample size increases from n = 4 to n = 16?</p>
+  <label style="display:block;margin:10px 0"><input type="radio" name="clt-q2" value="a"> It doubles.</label>
+  <label style="display:block;margin:10px 0"><input type="radio" name="clt-q2" value="b"> It remains unchanged.</label>
+  <label style="display:block;margin:10px 0"><input type="radio" name="clt-q2" value="c"> It becomes half as large.</label>
+  <button type="button" data-clt-check="2" style="padding:9px 14px;border:0;border-radius:8px;background:var(--red);color:white;font:600 14px Barlow,sans-serif">Check answer</button>
+  <p class="feedback" aria-live="polite" style="min-height:24px;margin:8px 0 0;font-weight:600"></p>
+ </div>
+ <script>
+ (() => {
+  const card=document.getElementById('clt-blank-card');
+  card.addEventListener('click',event=>{
+   const button=event.target.closest('[data-clt-check]');
+   if(!button||!card.contains(button))return;
+   const number=button.dataset.cltCheck;
+   const question=button.closest('[data-clt-question]');
+   const selected=question.querySelector('input:checked');
+   const feedback=question.querySelector('.feedback');
+   if(!selected){feedback.textContent='Please select an answer first.';feedback.style.color='var(--dark)';return;}
+   const correct=number==='1'?'b':'c';
+   const right=selected.value===correct;
+   feedback.textContent=right
+    ?(number==='1'?'Correct. The sampling distribution of the mean becomes approximately normal for sufficiently large samples.':'Correct. The standard error is σ/√n; quadrupling n halves the standard error.')
+    :(number==='1'?'Not quite. The CLT describes the distribution of sample means, which becomes approximately normal as sample size increases.':'Not quite. Increasing n from 4 to 16 doubles √n, so σ/√n is halved.');
+   feedback.style.color=right?'#168454':'var(--dark)';
+  });
+ })();
+ </script>
+</div>
 
 <section id="t-galton" class="pg" hidden>
  <div class="bar"><a class="back" href="#" aria-label="All topics">‹</a><h2>Galton board</h2><button class="re" data-act="galton" aria-label="New random data" title="New random data">↻</button></div>
