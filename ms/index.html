@@ -833,6 +833,13 @@ openLesson=function(i){
   if(bank)host.appendChild(quizCard('Lesson knowledge check','2 QUESTIONS · LESSON QUIZ',bank,`lesson-${item.mi}-${item.ii}`));
  }
 };
+// A lesson opened directly through ?lesson=... is rendered before this wrapper
+// is installed. Initialise its visual simulations now, without rendering the
+// lesson a second time or duplicating its quiz/navigation content.
+if(current>=0){
+ if(window.initStatisticsLab)window.initStatisticsLab();
+ if(window.initGaltonBoard)window.initGaltonBoard();
+}
 // Rebind the initial lesson navigation after wrapping openLesson.
 document.getElementById('nextBtn').onclick=()=>openLesson(0);
 // Match RM's fresh-attempt behaviour when mobile browsers restore this page from back-forward cache.
