@@ -311,6 +311,8 @@ modules.push({name:"Statistics Lab",items:[
 
 let all=[];modules.forEach((m,mi)=>m.items.forEach((x,ii)=>all.push({...x,mi,ii,id:`${slugId(m.name)}::${slugId(x.title)}`})));
 let current=-1;
+// Expose the active lesson safely to later script blocks (top-level let is script-scoped).
+window.getCurrentMSLessonItem=()=>current>=0?all[current]:null;
 const progressStoreKey='msCompleted_v3';
 let completed=[];
 try{
@@ -810,7 +812,8 @@ openLesson=function(i){
  baseOpenLesson(i);
  if(window.initStatisticsLab)window.initStatisticsLab();
  if(window.initGaltonBoard)window.initGaltonBoard();
- const item=all[current];
+ const item=window.getCurrentMSLessonItem?window.getCurrentMSLessonItem():null;
+ if(!item)return;
  const host=document.getElementById('lessonContent');
  if(item.mi===1&&(item.ii===0||item.ii===3))initModule2Visual(item,host);
  if(item.mi===2&&(item.ii===0||item.ii===1))initModule3Visual(item,host);
@@ -833,13 +836,11 @@ openLesson=function(i){
   if(bank)host.appendChild(quizCard('Lesson knowledge check','2 QUESTIONS · LESSON QUIZ',bank,`lesson-${item.mi}-${item.ii}`));
  }
 };
-// A lesson opened directly through ?lesson=... is rendered before this wrapper
-// is installed. Initialise its visual simulations now, without rendering the
-// lesson a second time or duplicating its quiz/navigation content.
-if(current>=0){
- if(window.initStatisticsLab)window.initStatisticsLab();
- if(window.initGaltonBoard)window.initGaltonBoard();
-}
+// Direct lesson routing runs in the preceding script block. Initialise the
+// simulation by inspecting the rendered lesson DOM; do not reference its
+// script-scoped "current" variable from this separate script block.
+if(document.querySelector('#lessonContent [data-galton-app]')&&window.initGaltonBoard)window.initGaltonBoard();
+if(document.querySelector('#lessonContent .lab-ref-app')&&window.initStatisticsLab)window.initStatisticsLab();
 // Rebind the initial lesson navigation after wrapping openLesson.
 document.getElementById('nextBtn').onclick=()=>openLesson(0);
 // Match RM's fresh-attempt behaviour when mobile browsers restore this page from back-forward cache.
