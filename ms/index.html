@@ -621,7 +621,7 @@ function el(tag,attrs){const n=document.createElementNS(NS,tag);Object.entries(a
 function initGaltonBoard(){
  if(active&&active.stop)active.stop();
  const root=document.querySelector('#lessonContent [data-galton-app]');if(!root)return;
- let rows=10,total=800,p=.5,seed=2026,counts=[],landed=0,queue=[],raf=0,spawn=null,stopped=false,random;
+ let rows=10,total=800,p=.5,seed=2026,counts=[],landed=0,queue=[],raf=0,spawn=null,stopped=false,random,launched=0,lastSpawn=0;
  const host=root.querySelector('[data-galton-svg]'),landedEl=root.querySelector('[data-landed]'),avgEl=root.querySelector('[data-average]'),sdEl=root.querySelector('[data-theory]'),note=root.querySelector('[data-galton-note]');
  const seeded=(s)=>{let x=(s>>>0)||1;return()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
  const fmt=(v,d=2)=>Number(v).toFixed(d);
@@ -632,7 +632,7 @@ function initGaltonBoard(){
   const chartTop=pegTop+rows*pegGap+70,chartBottom=chartTop+215,left=120,step=480/rows;
   for(let k=0;k<=rows;k++){const x=left+k*step;svg.appendChild(el('line',{x1:x,y1:chartTop,x2:x,y2:chartBottom,class:'galton-gridline'}));}
   const bars=el('g',{ 'data-bars':'1'}),curve=el('g',{'data-curve':'1'}),balls=el('g',{'data-balls':'1'});
-  svg.appendChild(bars);svg.appendChild(curve);svg.appendChild(balls);svg.appendChild(balls);
+  svg.appendChild(bars);svg.appendChild(curve);svg.appendChild(balls);
   for(let k=0;k<=rows;k++){const t=el('text',{x:left+k*step,y:chartBottom+34,'text-anchor':'middle',class:'galton-axis-text'});t.textContent=k;svg.appendChild(t)}
   const baseline=el('line',{x1:left-12,y1:chartBottom,x2:left+rows*step+12,y2:chartBottom,stroke:'#9aafb6','stroke-width':2});svg.appendChild(baseline);
   return {svg,bars,curve,balls,chartTop,chartBottom,left,step,center,pegTop,pegGap,pegDx};
@@ -649,24 +649,25 @@ function initGaltonBoard(){
   const sum=counts.reduce((a,b)=>a+b,0),mean=sum?counts.reduce((a,b,k)=>a+b*k,0)/sum:0;
   landedEl.textContent=landed+' / '+total;avgEl.textContent=landed?fmt(mean)+' (theory '+fmt(rows*p)+')':'—';sdEl.textContent=fmt(Math.sqrt(rows*p*(1-p)));
  }
- function makeBall(){
+ function makeBall(startTime){
   let path=[{x:scene.center,y:scene.pegTop}],x=scene.center,k=0;
   for(let r=1;r<=rows;r++){let right=random()<p;if(right)k++;x=scene.center+(k-r/2)*scene.pegDx;path.push({x,y:scene.pegTop+r*scene.pegGap})}
-  return {path,start:performance.now(),duration:Math.max(300,rows*36),final:k};
+  return {path,start:startTime,duration:Math.max(300,rows*36),final:k};
  }
  function frame(now){
   if(stopped)return;
+  if(launched<total&&(lastSpawn===0||now-lastSpawn>=18)){
+   queue.push(makeBall(now));launched++;lastSpawn=now;
+  }
   scene.balls.replaceChildren();
   queue=queue.filter(b=>{let t=Math.min(1,(now-b.start)/b.duration),idx=Math.min(rows,Math.floor(t*(rows+1))),local=t*(rows+1)-idx,prev=idx===0?{x:scene.center,y:scene.pegTop-26}:b.path[idx-1],next=b.path[idx],x=prev.x+(next.x-prev.x)*local,y=prev.y+(next.y-prev.y)*local;scene.balls.appendChild(el('circle',{cx:x,cy:y,r:6,class:'galton-ball'}));if(t>=1){counts[b.final]++;landed++;return false}return true});
   if(landed%10===0)updateChart();else landedEl.textContent=landed+' / '+total;
-  if(landed>=total&&queue.length===0){updateChart();stopped=true;note.textContent='Simulation complete. Replay to run the same seed again, or change a parameter and replay.';return}
+  if(landed>=total&&launched>=total&&queue.length===0){updateChart();stopped=true;note.textContent='Simulation complete. Replay to run the same seed again, or change a parameter and replay.';return}
   raf=requestAnimationFrame(frame);
  }
  function stop(){stopped=true;if(spawn)clearInterval(spawn);if(raf)cancelAnimationFrame(raf);queue=[]}
  function start(){
-  stop();stopped=false;counts=Array(rows+1).fill(0);landed=0;queue=[];seed=Number(root.querySelector('[data-seed]').value)||2026;random=seeded(seed);scene=chartSvg();host.replaceChildren(scene.svg);updateChart();note.textContent='Autoplay is running. Each ball makes one independent left-or-right decision at every peg.';
-  let launched=0;
-  spawn=setInterval(()=>{if(stopped){clearInterval(spawn);return}if(launched<total){queue.push(makeBall());launched++}else{clearInterval(spawn)}},18);
+  stop();stopped=false;counts=Array(rows+1).fill(0);landed=0;queue=[];launched=0;lastSpawn=0;seed=Number(root.querySelector('[data-seed]').value)||2026;random=seeded(seed);scene=chartSvg();host.replaceChildren(scene.svg);updateChart();note.textContent='Autoplay is running. Each ball makes one independent left-or-right decision at every peg.';
   raf=requestAnimationFrame(frame);
  }
  function updateParams(){rows=Number(root.querySelector('[data-gparam="rows"]').value);total=Number(root.querySelector('[data-gparam="balls"]').value);p=Number(root.querySelector('[data-gparam="p"]').value);root.querySelector('[data-param-label="rows"]').textContent=rows;root.querySelector('[data-param-label="balls"]').textContent=total.toLocaleString();root.querySelector('[data-param-label="p"]').textContent=fmt(p);start()}
