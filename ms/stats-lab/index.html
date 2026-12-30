@@ -26,7 +26,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Isolated applied-learning lesson; existing experiment styling is untouched */
-.clt-lesson{grid-column:1/-1;margin:8px 0 24px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.clt-lesson{display:block;width:100%;max-width:100%;min-width:0;flex:0 0 auto;align-self:stretch;box-sizing:border-box;overflow-wrap:anywhere;margin:8px 0 24px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.clt-lesson *{box-sizing:border-box;min-width:0;max-width:100%}
+.clt-lesson h3{overflow-wrap:break-word}
 .clt-lesson h3{margin:0 0 8px;color:var(--dark);font:700 23px/1.15 "Barlow Condensed",sans-serif}
 .clt-lesson h4{margin:18px 0 6px;color:var(--dark);font-size:17px}
 .clt-lesson p{margin:6px 0 10px}
