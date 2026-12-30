@@ -368,6 +368,12 @@ function openLesson(i){current=Math.max(0,Math.min(i,all.length-1));const x=all[
 function focusIntroStart(){const target=document.getElementById('lessonEyebrow');if(!target)return;requestAnimationFrame(()=>{const header=document.querySelector('.topbar');const offset=header?header.offsetHeight:0;const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-offset-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})})}
 function focusLessonStart(){const target=document.getElementById('lessonEyebrow');if(!target)return;requestAnimationFrame(()=>{const header=document.querySelector('.topbar');const offset=header?header.offsetHeight:0;const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-offset-12;window.scrollTo({top:Math.max(0,y),behavior:'smooth'})})}
 welcome(window.matchMedia('(max-width: 850px)').matches);
+// Open a requested lesson directly when arriving from the CLT Stats Lab.
+const requestedLesson=new URLSearchParams(window.location.search).get('lesson');
+if(requestedLesson!==null&&/^\\d+$/.test(requestedLesson)){
+ const lessonIndex=Number(requestedLesson);
+ if(lessonIndex>=0&&lessonIndex<all.length)openLesson(lessonIndex);
+}
 </script>
 <script>
 // Assessment questions and explanations.
