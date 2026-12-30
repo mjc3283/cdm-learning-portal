@@ -24,6 +24,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#t-clt:not([hidden]) + #clt-blank-card{display:block}
 </style>
 </head>
 <body>
@@ -108,8 +110,9 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
   <label class="s"><span>Sample size n <b id="clt-n-o"></b></span><input type="range" id="clt-n" min="1" max="50" value="5"></label>
   <label class="s"><span>Number of samples <b id="clt-k-o"></b></span><input type="range" id="clt-k" min="100" max="1000" step="50" value="500"></label>
  </div>
- <div id="clt-blank-card" aria-label="Blank content card" style="width:100%;min-height:150px;box-sizing:border-box;margin:18px 0 0;padding:16px;border:1px solid #e1e7ed;border-radius:16px;background:#f4f6f9;"></div>
 </section>
+
+<div id="clt-blank-card" aria-label="Blank content card" style="display:none;width:100%;min-height:150px;box-sizing:border-box;margin:18px 0 24px;padding:16px;border:1px solid #e1e7ed;border-radius:16px;background:#f4f6f9;"></div>
 
 <section id="t-galton" class="pg" hidden>
  <div class="bar"><a class="back" href="#" aria-label="All topics">‹</a><h2>Galton board</h2><button class="re" data-act="galton" aria-label="New random data" title="New random data">↻</button></div>
