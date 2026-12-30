@@ -93,7 +93,7 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
  .pg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar bar" "viz how" "viz ctl";gap:12px 22px;align-content:start}
  .bar{grid-area:bar}.how{grid-area:how}.viz{grid-area:viz}.ctl{grid-area:ctl;align-self:start}
 }
-.learn{grid-column:1/-1;margin:8px 0 24px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px #1c35500a;color:#30343b;font-family:Arial,Helvetica,sans-serif}.learn h3{margin:0 0 16px;color:#14243a;font:700 22px/1.3 Barlow,system-ui,sans-serif}.learn h4{margin:24px 0 8px;color:#14243a;font:700 19px/1.4 Barlow,system-ui,sans-serif}.learn p{font-size:16px;line-height:1.75;margin:12px 0;color:#30343b}.learn .hook{padding:15px 18px;border-left:4px solid #1765e8;background:#f1f6ff;border-radius:0 9px 9px 0;color:#344a68;font-size:16px;line-height:1.65}.learn .hook p{margin:6px 0 0;color:inherit}.learn .quiz-block{margin:26px 0 8px;padding:20px;border:1px solid #dce4ef;border-radius:13px;background:#f8faff}.learn .quiz-kicker{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#1765e8;font-weight:800}.learn .quiz-block h4{margin:6px 0 7px;color:#14243a;font-size:19px}.learn .quiz-intro{font-size:13px;color:#68778a;margin:0 0 16px}.learn .quiz-question{min-width:0;margin:0;padding:14px 0;border:0;border-top:1px solid #e1e7ef}.learn .quiz-question legend{display:block;width:100%;padding:0 0 12px;font-size:18px;line-height:1.5;font-weight:750;color:#26364b}.learn .quiz-option{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;margin:8px 0;border:1px solid #dce3ed;border-radius:11px;background:#fff;color:#26364b;font:700 18px/1.55 Barlow,system-ui,sans-serif;cursor:pointer}.learn .quiz-option input{flex:0 0 auto;width:20px;height:20px;margin:5px 0 0;accent-color:#1765e8}.learn .quiz-option:focus-within{outline:3px solid rgba(37,99,235,.18);outline-offset:2px}.learn .quiz-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.learn .quiz-actions button{margin:0;padding:11px 15px;border:0;border-radius:9px;background:#1765e8;color:#fff;font:650 15px Barlow,system-ui,sans-serif;cursor:pointer}.learn .feedback{display:none;margin:10px 0 0;padding:0;font-size:16px;line-height:1.55;font-weight:650;min-height:0}.learn .feedback.correct{display:block;color:#247a55}.learn .feedback.incorrect{display:block;color:#a85b19}@media(max-width:520px){.learn{padding:17px}.learn h3{font-size:20px}.learn p{font-size:15px}.learn .quiz-block{padding:15px}.learn .quiz-question legend{font-size:17px}.learn .quiz-option{font-size:16px;padding:12px}.learn .feedback{font-size:15px}}
+.learn{grid-column:1/-1;margin:8px 0 24px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.learn h3{margin:0 0 8px;color:var(--dark);font:700 23px/1.15 "Barlow Condensed",sans-serif}.learn h4{margin:18px 0 6px;color:var(--dark);font-size:17px}.learn p{margin:6px 0 10px}.learn .hook{padding:14px 16px;border-left:4px solid var(--red);background:var(--bg);border-radius:8px}.learn .question{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.learn label{display:block;margin:8px 0;cursor:pointer}.learn input{accent-color:var(--red);margin-right:8px}.learn button{margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:var(--red);color:white;font:600 14px Barlow,sans-serif;cursor:pointer}.learn .feedback{margin-top:8px;font-weight:600;min-height:24px;color:var(--dark)}
 </style>
 
 <section id="t-clt" class="pg" hidden>
@@ -119,22 +119,17 @@ select{font:15px Barlow,sans-serif;width:100%;min-height:40px;padding:4px 8px;bo
   <p><b>Try the simulation above:</b> select a skewed or two-humped population. Compare n = 1, n = 5 and n = 30. Observe how the distribution of sample means changes. The CLT concerns the distribution of sample means—not a claim that the original population itself becomes normal.</p>
   <h4>Closing: What does this mean for a manager?</h4>
   <p>A manager can use a properly selected sample to estimate a population average without measuring every individual. Larger samples generally provide more precise estimates, but the sample must still be selected appropriately; the CLT does not correct biased sampling.</p>
-  <div class="quiz-block" aria-label="Knowledge check">
-   <div class="quiz-kicker">Knowledge check</div>
-   <h4>Check your understanding</h4>
-   <p class="quiz-intro">Select an answer for each question, then check it.</p>
-   <fieldset class="quiz-question" data-clt-question="1"><legend>1. Repeated random samples of the same size are drawn from a strongly skewed population. What does the Central Limit Theorem tell us about the distribution of their sample means as the sample size becomes sufficiently large?</legend>
-    <label class="quiz-option"><input type="radio" name="clt-q1" value="a"><span>It remains strongly skewed, just like the population.</span></label>
-    <label class="quiz-option"><input type="radio" name="clt-q1" value="b"><span>It becomes approximately normal.</span></label>
-    <label class="quiz-option"><input type="radio" name="clt-q1" value="c"><span>Every sample mean becomes exactly equal to the population mean.</span></label>
-    <div class="quiz-actions"><button type="button" data-clt-check="1">Check answer</button></div><div class="feedback" aria-live="polite"></div>
-   </fieldset>
-   <fieldset class="quiz-question" data-clt-question="2"><legend>2. If the population standard deviation stays the same, what happens to the standard error of the sample mean when the sample size increases from n = 4 to n = 16?</legend>
-    <label class="quiz-option"><input type="radio" name="clt-q2" value="a"><span>It doubles.</span></label>
-    <label class="quiz-option"><input type="radio" name="clt-q2" value="b"><span>It remains unchanged.</span></label>
-    <label class="quiz-option"><input type="radio" name="clt-q2" value="c"><span>It becomes half as large.</span></label>
-    <div class="quiz-actions"><button type="button" data-clt-check="2">Check answer</button></div><div class="feedback" aria-live="polite"></div>
-   </fieldset>
+  <div class="question" data-clt-question="1"><b>MCQ 1.</b><p>Repeated random samples of the same size are drawn from a strongly skewed population. What does the Central Limit Theorem tell us about the distribution of their sample means as the sample size becomes sufficiently large?</p>
+   <label><input type="radio" name="clt-q1" value="a"> It remains strongly skewed, just like the population.</label>
+   <label><input type="radio" name="clt-q1" value="b"> It becomes approximately normal.</label>
+   <label><input type="radio" name="clt-q1" value="c"> Every sample mean becomes exactly equal to the population mean.</label>
+   <button type="button" data-clt-check="1">Check answer</button><div class="feedback" aria-live="polite"></div>
+  </div>
+  <div class="question" data-clt-question="2"><b>MCQ 2.</b><p>If the population standard deviation stays the same, what happens to the standard error of the sample mean when the sample size increases from  n = 4 to n = 16?</p>
+   <label><input type="radio" name="clt-q2" value="a"> It doubles.</label>
+   <label><input type="radio" name="clt-q2" value="b"> It remains unchanged.</label>
+   <label><input type="radio" name="clt-q2" value="c"> It becomes half as large.</label>
+   <button type="button" data-clt-check="2">Check answer</button><div class="feedback" aria-live="polite"></div>
   </div>
  </section>
 </section>
@@ -508,7 +503,7 @@ function show(){let id=location.hash.slice(1);if(!D[id])id=null;cur=id;
 document.querySelectorAll('input[type=range]').forEach(out);
 document.addEventListener('input',e=>{const t=e.target;if(!t.id)return;out(t);HND[t.id.split('-')[0]]?.(t.id)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act]?.()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-clt-check]');if(!b)return;const n=b.dataset.cltCheck,box=b.closest('[data-clt-question]'),chosen=box.querySelector('input:checked'),fb=box.querySelector('.feedback');if(!chosen){fb.className='feedback incorrect';fb.textContent='Please select an answer first.';return}const correct=n==='1'?'b':'c',isCorrect=chosen.value===correct;fb.className='feedback '+(isCorrect?'correct':'incorrect');fb.textContent=isCorrect?(n==='1'?'Correct. The sampling distribution of the mean becomes approximately normal for sufficiently large samples.':'Correct. The standard error is σ/√n; quadrupling n halves the standard error.'):(n==='1'?'Not quite. The CLT describes the distribution of sample means, which becomes approximately normal as sample size increases.':'Not quite. Increasing n from 4 to 16 doubles √n, so σ/√n is halved.')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clt-check]');if(!b)return;const n=b.dataset.cltCheck,box=b.closest('[data-clt-question]'),chosen=box.querySelector('input:checked'),fb=box.querySelector('.feedback');if(!chosen){fb.textContent='Please select an answer first.';return}const correct=n==='1'?'b':'c';fb.textContent=chosen.value===correct?(n==='1'?'Correct. The sampling distribution of the mean becomes approximately normal for sufficiently large samples.':'Correct. The standard error is σ/√n; quadrupling n halves the standard error.'):(n==='1'?'Not quite. The CLT describes the distribution of sample means, which becomes approximately normal as sample size increases.':'Not quite. Increasing n from 4 to 16 doubles √n, so σ/√n is halved.');fb.style.color=chosen.value===correct?'#168454':'var(--dark)'});
 addEventListener('hashchange',()=>{if(cur&&!location.hash){location.replace('../');return}show()});
 const redraw=()=>{readC();if(cur)D[cur]()};
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
